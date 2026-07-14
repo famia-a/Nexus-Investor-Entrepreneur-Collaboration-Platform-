@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nexus - Messages</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/messages.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="logo">
+                <h3>Business Nexus</h3>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="nav-btn" onclick="window.location.href='/dashboard'">
+                <i class="fa-regular fa-house"></i> <span>Dashboard</span>
+            </button>
+            <button class="nav-btn active" onclick="window.location.href='/messages'">
+                <i class="fa-regular fa-comment"></i> <span>Messages</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/notifications'">
+                <i class="fa-regular fa-bell"></i> <span>Notifications</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/profile'">
+                <i class="fa-regular fa-user"></i> <span>Profile</span>
+            </button>
+            <button class="nav-btn" onclick="logout()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span>
+            </button>
+            <div class="user-badge" id="userName">U</div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <ul>
+            <li><a href="/dashboard"><i class="fa-regular fa-house"></i> <span>Dashboard</span></a></li>
+            
+            <div id="entrepreneur-menu">
+                <li><a href="/portfolio"><i class="fa-regular fa-user"></i> <span>My Portfolio</span></a></li>
+                <li><a href="/find-investors"><i class="fa-solid fa-users"></i> <span>Find Startups</span></a></li>
+            </div>
+            
+            <div id="investor-menu" style="display: none;">
+                <li><a href="/discover_startups"><i class="fa-solid fa-rocket"></i> <span>Find Startups</span></a></li>
+                <li><a href="/portfolio"><i class="fa-solid fa-chart-line"></i> <span>My Portfolio</span></a></li>
+            </div>
+            
+            <li><a href="/messages" class="active"><i class="fa-regular fa-comment"></i> <span>Messages</span></a></li>
+            <li><a href="/notifications"><i class="fa-regular fa-bell"></i> <span>Notifications</span></a></li>
+            <li><a href="/deals"><i class="fa-solid fa-file-contract"></i> <span>Deals</span></a></li>
+            
+            <div class="sidebar-section">SETTINGS</div>
+            <li><a href="/settings"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li> 
+            <li><a href="/help-support"><i class="fa-solid fa-users-gear"></i> <span>Help & Support</span></a></li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <p>Need assistance?</p>
+            <h4>Contact Support</h4>
+            <p>support@businessnexus.com</p>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="messages-container">
+            <!-- Chat List -->
+            <div class="chat-list">
+                <div class="chat-list-header">
+                    <h2>Messages</h2>
+                    <button class="btn-new-chat" onclick="openNewChat()">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="chat-list-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search conversations..." onkeyup="searchChats(this.value)">
+                </div>
+                <div class="chat-items" id="chatList">
+                    <div class="loading">Loading conversations...</div>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-area" id="chatArea">
+                <!-- Empty State -->
+                <div class="empty-chat" id="emptyChat">
+                    <i class="fas fa-comments"></i>
+                    <h3>Select a conversation</h3>
+                    <p>Choose a contact to start messaging</p>
+                </div>
+
+                <!-- Active Chat -->
+                <div class="active-chat" id="activeChat" style="display: none;">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="chat-user-info">
+                            <div class="chat-avatar" id="chatAvatar">U</div>
+                            <div>
+                                <h3 id="chatUserName">User Name</h3>
+                                <span class="user-status" id="userStatus">Online</span>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button onclick="startCall('audio')" title="Audio Call">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                            <button onclick="startCall('video')" title="Video Call">
+                                <i class="fas fa-video"></i>
+                            </button>
+                            <button onclick="toggleChatInfo()" title="Chat Info">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Messages -->
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages will be loaded here -->
+                    </div>
+
+                    <!-- Message Input -->
+                    <div class="chat-input">
+                        <button onclick="attachFile()" title="Attach file">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <input type="text" id="messageInput" placeholder="Type a message..." 
+                               onkeydown="if(event.key==='Enter') sendMessage()"
+                               onfocus="startTyping()" onblur="stopTyping()">
+                        <button class="send-btn" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Call Modal -->
+    <div id="callModal" class="modal">
+        <div class="call-modal-content">
+            <div class="call-header">
+                <h3 id="callUserName">Calling...</h3>
+                <button class="close-btn" onclick="endCall()">&times;</button>
+            </div>
+            <div class="call-body">
+                <div class="call-status" id="callStatus">Connecting...</div>
+                <video id="localVideo" autoplay muted playsinline></video>
+                <video id="remoteVideo" autoplay playsinline></video>
+                <div class="call-controls">
+                    <button onclick="toggleMute()" id="muteBtn">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button onclick="toggleVideo()" id="videoBtn">
+                        <i class="fas fa-video"></i>
+                    </button>
+                    <button class="call-end" onclick="endCall()">
+                        <i class="fas fa-phone"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Incoming Call Modal -->
+    <div id="incomingCallModal" class="modal">
+        <div class="incoming-call-content">
+            <div class="incoming-call-avatar">
+                <i class="fas fa-phone"></i>
+            </div>
+            <h3 id="incomingCallerName">Incoming Call</h3>
+            <p id="incomingCallType">Video call from...</p>
+            <div class="incoming-call-actions">
+                <button class="call-reject" onclick="rejectCall()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <button class="call-accept" onclick="acceptCall()">
+                    <i class="fas fa-phone"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="fileInput" style="display: none;" onchange="sendFile(this)">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.1/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/messages.js') }}"></script>
+</body>
+</html>

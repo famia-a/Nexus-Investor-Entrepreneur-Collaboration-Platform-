@@ -1,0 +1,501 @@
+/* ============================================
+   SETTINGS PAGE STYLES
+   ============================================ */
+
+.settings-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===== Header ===== */
+.settings-header {
+    margin-bottom: 30px;
+}
+
+.settings-header h1 {
+    font-size: 28px;
+    color: #1a1a2e;
+    margin: 0 0 5px 0;
+}
+
+.settings-header p {
+    color: #666;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ===== Settings Layout ===== */
+.settings-layout {
+    display: flex;
+    gap: 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    overflow: hidden;
+}
+
+/* ===== Settings Navigation ===== */
+.settings-nav {
+    width: 240px;
+    background: #f8f9fa;
+    padding: 20px 0;
+    border-right: 1px solid #f0f2f5;
+    flex-shrink: 0;
+}
+
+.settings-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 24px;
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: left;
+    border-left: 3px solid transparent;
+}
+
+.settings-nav-item:hover {
+    background: #f0f2f5;
+    color: #333;
+}
+
+.settings-nav-item.active {
+    background: white;
+    color: #667eea;
+    border-left-color: #667eea;
+    font-weight: 600;
+}
+
+.settings-nav-item i {
+    width: 20px;
+    font-size: 16px;
+}
+
+/* ===== Settings Content ===== */
+.settings-content {
+    flex: 1;
+    padding: 30px 35px;
+}
+
+.settings-section {
+    display: none;
+}
+
+.settings-section.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.settings-section h2 {
+    font-size: 22px;
+    color: #1a1a2e;
+    margin: 0 0 5px 0;
+}
+
+.section-desc {
+    color: #666;
+    font-size: 14px;
+    margin: 0 0 25px 0;
+}
+
+/* ===== Form Groups ===== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    font-size: 13px;
+    color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #e1e5ea;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s;
+    background: #fafafa;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group input:disabled {
+    background: #f0f2f5;
+    cursor: not-allowed;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+/* ===== Photo Upload ===== */
+.photo-upload-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.photo-preview {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+}
+
+.photo-upload-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.btn-upload {
+    padding: 8px 20px;
+    background: #f0f2f5;
+    border: none;
+    border-radius: 8px;
+    color: #555;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+}
+
+.btn-upload:hover {
+    background: #e1e5ea;
+    color: #333;
+}
+
+.photo-upload-info p {
+    color: #999;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* ===== Form Actions ===== */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #f0f2f5;
+}
+
+.btn-primary {
+    padding: 10px 30px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary {
+    padding: 10px 30px;
+    background: #f0f2f5;
+    border: none;
+    border-radius: 8px;
+    color: #555;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #e1e5ea;
+}
+
+/* ===== Toggle Switch ===== */
+.notification-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.notification-option:last-child {
+    border-bottom: none;
+}
+
+.notification-option .option-info h4 {
+    margin: 0 0 4px 0;
+    color: #333;
+    font-size: 15px;
+}
+
+.notification-option .option-info p {
+    margin: 0;
+    color: #999;
+    font-size: 13px;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #ccc;
+    transition: 0.3s;
+    border-radius: 26px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background: #667eea;
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+    transform: translateX(22px);
+}
+
+/* ===== Theme Options ===== */
+.theme-options {
+    display: flex;
+    gap: 12px;
+}
+
+.theme-btn {
+    padding: 10px 20px;
+    border: 2px solid #e1e5ea;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.theme-btn:hover {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.theme-btn.active {
+    border-color: #667eea;
+    background: #f0f2ff;
+    color: #667eea;
+}
+
+/* ===== Billing ===== */
+.billing-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.billing-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+}
+
+.billing-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.billing-details h3 {
+    margin: 0 0 4px 0;
+    color: #333;
+}
+
+.billing-details p {
+    margin: 0 0 6px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.billing-status {
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.billing-status.active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.billing-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* ===== Error Message ===== */
+.error-message {
+    color: #dc3545;
+    font-size: 13px;
+    padding: 8px 12px;
+    background: #fde8e8;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.error-message.show {
+    display: block !important;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .settings-layout {
+        flex-direction: column;
+    }
+    
+    .settings-nav {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        border-right: none;
+        border-bottom: 1px solid #f0f2f5;
+        padding: 10px;
+        gap: 4px;
+    }
+    
+    .settings-nav-item {
+        width: auto;
+        padding: 8px 16px;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        font-size: 13px;
+    }
+    
+    .settings-nav-item.active {
+        border-left: none;
+        border-bottom-color: #667eea;
+    }
+    
+    .settings-content {
+        padding: 20px;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .photo-upload-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .theme-options {
+        flex-direction: column;
+    }
+    
+    .billing-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .billing-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .settings-content {
+        padding: 15px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .form-actions button {
+        width: 100%;
+        justify-content: center;
+    }
+}

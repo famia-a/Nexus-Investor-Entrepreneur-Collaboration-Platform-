@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nexus - Discover Startups</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/find_startups.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="logo">
+                <h3>Business Nexus</h3>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="nav-btn" onclick="window.location.href='/dashboard'">
+                <i class="fa-regular fa-house"></i> <span>Dashboard</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/messages'">
+                <i class="fa-regular fa-comment"></i> <span>Messages</span>
+                <span class="badge" id="messageBadge">0</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/notifications'">
+                <i class="fa-regular fa-bell"></i> <span>Notifications</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/profile'">
+                <i class="fa-regular fa-user"></i> <span>Profile</span>
+            </button>
+            <button class="nav-btn" onclick="logout()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span>
+            </button>
+            <div class="user-badge" id="userName">U</div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <ul>
+            <li><a href="/dashboard"><i class="fa-regular fa-house"></i> <span>Dashboard</span></a></li>
+            
+            <div id="entrepreneur-menu">
+                <li><a href="/portfolio"><i class="fa-regular fa-user"></i> <span>My Portfolio</span></a></li>
+                <li><a href="/discover-startups" class="active"><i class="fa-solid fa-rocket"></i> <span>Discover Startups</span></a></li>
+            </div>
+            
+            <div id="investor-menu">
+                <li><a href="/discover-startups" class="active"><i class="fa-solid fa-rocket"></i> <span>Discover Startups</span></a></li>
+                <li><a href="/portfolio"><i class="fa-solid fa-chart-line"></i> <span>My Portfolio</span></a></li>
+            </div>
+            
+            <li><a href="/messages"><i class="fa-regular fa-comment"></i> <span>Messages</span></a></li>
+            <li><a href="/notifications"><i class="fa-regular fa-bell"></i> <span>Notifications</span></a></li>
+            <li><a href="/deals"><i class="fa-solid fa-file-contract"></i> <span>Deals</span></a></li>
+            
+            <div class="sidebar-section">SETTINGS</div>
+            <li><a href="/settings"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li> 
+            <li><a href="/help-support"><i class="fa-solid fa-users-gear"></i> <span>Help & Support</span></a></li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <p>Need assistance?</p>
+            <h4>Contact Support</h4>
+            <p>support@businessnexus.com</p>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Discover Startups</h1>
+                <p>Find and connect with promising entrepreneurs</p>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search startups by name, industry, or keywords..." 
+                       onkeyup="searchStartups()">
+                <button class="filter-toggle" onclick="toggleFilters()">
+                    <i class="fas fa-sliders-h"></i> Filter
+                </button>
+            </div>
+
+            <!-- Filter Panel -->
+            <div class="filter-panel" id="filterPanel">
+                <div class="filter-group">
+                    <label>Industry</label>
+                    <div class="filter-options" id="industryFilters">
+                        <span class="filter-chip active" data-filter="all" onclick="filterByIndustry('all')">All</span>
+                        <span class="filter-chip" data-filter="FinTech" onclick="filterByIndustry('FinTech')">FinTech</span>
+                        <span class="filter-chip" data-filter="CleanTech" onclick="filterByIndustry('CleanTech')">CleanTech</span>
+                        <span class="filter-chip" data-filter="HealthTech" onclick="filterByIndustry('HealthTech')">HealthTech</span>
+                        <span class="filter-chip" data-filter="AgTech" onclick="filterByIndustry('AgTech')">AgTech</span>
+                        <span class="filter-chip" data-filter="SaaS" onclick="filterByIndustry('SaaS')">SaaS</span>
+                        <span class="filter-chip" data-filter="AI/ML" onclick="filterByIndustry('AI/ML')">AI/ML</span>
+                        <span class="filter-chip" data-filter="EdTech" onclick="filterByIndustry('EdTech')">EdTech</span>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Funding Range</label>
+                    <div class="filter-options" id="fundingFilters">
+                        <span class="filter-chip active" data-filter="all" onclick="filterByFunding('all')">All</span>
+                        <span class="filter-chip" data-filter="<$500K" onclick="filterByFunding('<$500K')">&lt;$500K</span>
+                        <span class="filter-chip" data-filter="$500K-$1M" onclick="filterByFunding('$500K-$1M')">$500K-$1M</span>
+                        <span class="filter-chip" data-filter="$1M-$5M" onclick="filterByFunding('$1M-$5M')">$1M-$5M</span>
+                        <span class="filter-chip" data-filter=">$5M" onclick="filterByFunding('>$5M')">&gt;$5M</span>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Location</label>
+                    <div class="filter-options" id="locationFilters">
+                        <span class="filter-chip active" data-filter="all" onclick="filterByLocation('all')">All</span>
+                        <span class="filter-chip" data-filter="San Francisco" onclick="filterByLocation('San Francisco')">San Francisco</span>
+                        <span class="filter-chip" data-filter="New York" onclick="filterByLocation('New York')">New York</span>
+                        <span class="filter-chip" data-filter="Boston" onclick="filterByLocation('Boston')">Boston</span>
+                        <span class="filter-chip" data-filter="Chicago" onclick="filterByLocation('Chicago')">Chicago</span>
+                        <span class="filter-chip" data-filter="Portland" onclick="filterByLocation('Portland')">Portland</span>
+                        <span class="filter-chip" data-filter="Remote" onclick="filterByLocation('Remote')">Remote</span>
+                    </div>
+                </div>
+
+                <div class="filter-actions">
+                    <button class="btn-clear" onclick="clearFilters()">Clear All Filters</button>
+                    <span id="resultsCount">0 results</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Grid -->
+        <div class="startups-grid" id="startupsGrid">
+            <!-- Startup cards will be loaded here -->
+        </div>
+    </div>
+
+    <!-- View Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="profileModalTitle">Startup Profile</h2>
+                <button class="close-btn" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="profileModalBody">
+                <!-- Profile content loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/discover_startups.js') }}"></script>
+</body>
+</html>

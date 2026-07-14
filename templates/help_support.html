@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nexus - Help & Support</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/help_support.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="logo">
+                <h3>Business Nexus</h3>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="nav-btn" onclick="window.location.href='/dashboard'">
+                <i class="fa-regular fa-house"></i> <span>Dashboard</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/messages'">
+                <i class="fa-regular fa-comment"></i> <span>Messages</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/notifications'">
+                <i class="fa-regular fa-bell"></i> <span>Notifications</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/profile'">
+                <i class="fa-regular fa-user"></i> <span>Profile</span>
+            </button>
+            <button class="nav-btn" onclick="logout()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span>
+            </button>
+            <div class="user-badge" id="userName">U</div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <ul>
+            <li><a href="/dashboard"><i class="fa-regular fa-house"></i> <span>Dashboard</span></a></li>
+            
+            <div id="entrepreneur-menu">
+                <li><a href="/portfolio"><i class="fa-regular fa-user"></i> <span>My Portfolio</span></a></li>
+                <li><a href="/discover-startups"><i class="fa-solid fa-users"></i> <span>Find Startups</span></a></li>
+            </div>
+            
+            <div id="investor-menu" style="display: none;">
+                <li><a href="/discover-startups"><i class="fa-solid fa-rocket"></i> <span>Find Startups</span></a></li>
+                <li><a href="/portfolio"><i class="fa-solid fa-chart-line"></i> <span>My Portfolio</span></a></li>
+            </div>
+            
+            <li><a href="/messages"><i class="fa-regular fa-comment"></i> <span>Messages</span></a></li>
+            <li><a href="/notifications"><i class="fa-regular fa-bell"></i> <span>Notifications</span></a></li>
+            <li><a href="/deals"><i class="fa-solid fa-file-contract"></i> <span>Deals</span></a></li>
+            
+            <div class="sidebar-section">SETTINGS</div>
+            <li><a href="/settings"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li> 
+            <li><a href="/help-support" class="active"><i class="fa-solid fa-users-gear"></i> <span>Help & Support</span></a></li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <p>Need assistance?</p>
+            <h4>Contact Support</h4>
+            <p>support@businessnexus.com</p>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="help-container">
+            <!-- Page Header -->
+            <div class="help-header">
+                <h1>Help & Support</h1>
+                <p>Find answers to common questions or get in touch with our support team</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="help-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="helpSearch" placeholder="Search help articles..." onkeyup="searchHelp(this.value)">
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <div class="action-card" onclick="openDocs()">
+                    <div class="action-icon"><i class="fas fa-book"></i></div>
+                    <h3>Documentation</h3>
+                    <p>Browse our detailed documentation and guides</p>
+                    <span class="action-link">View Docs →</span>
+                </div>
+                <div class="action-card" onclick="startLiveChat()">
+                    <div class="action-icon"><i class="fas fa-comment-dots"></i></div>
+                    <h3>Live Chat</h3>
+                    <p>Chat with our support team in real-time</p>
+                    <span class="action-link">Start Chat →</span>
+                </div>
+                <div class="action-card" onclick="openContactForm()">
+                    <div class="action-icon"><i class="fas fa-envelope"></i></div>
+                    <h3>Contact Us</h3>
+                    <p>Get help via email or phone</p>
+                    <span class="action-link">Contact Support →</span>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-list" id="faqList">
+                    <!-- FAQs will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Support Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Contact Support</h2>
+                <button class="close-btn" onclick="closeContactModal()">&times;</button>
+            </div>
+            <form id="contactForm" onsubmit="submitSupportTicket(event)">
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" id="ticketSubject" placeholder="What is your issue about?" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="ticketCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="account">Account Issues</option>
+                        <option value="technical">Technical Problems</option>
+                        <option value="billing">Billing & Payments</option>
+                        <option value="feature">Feature Request</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="ticketMessage" rows="5" placeholder="Describe your issue in detail..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select id="ticketPriority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeContactModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Submit Ticket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/help_support.js') }}"></script>
+</body>
+</html>

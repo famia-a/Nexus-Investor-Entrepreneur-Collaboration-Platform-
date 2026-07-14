@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nexus - Deals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/deals.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="logo">
+                <h3>Business Nexus</h3>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="nav-btn" onclick="window.location.href='/dashboard'">
+                <i class="fa-regular fa-house"></i> <span>Dashboard</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/messages'">
+                <i class="fa-regular fa-comment"></i> <span>Messages</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/notifications'">
+                <i class="fa-regular fa-bell"></i> <span>Notifications</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/profile'">
+                <i class="fa-regular fa-user"></i> <span>Profile</span>
+            </button>
+            <button class="nav-btn" onclick="logout()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span>
+            </button>
+            <div class="user-badge" id="userName">U</div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <ul>
+            <li><a href="/dashboard"><i class="fa-regular fa-house"></i> <span>Dashboard</span></a></li>
+            
+            <div id="entrepreneur-menu">
+                <li><a href="/portfolio"><i class="fa-regular fa-user"></i> <span>My Portfolio</span></a></li>
+                <li><a href="/find-investors"><i class="fa-solid fa-users"></i> <span>Find Investors</span></a></li>
+                <li><a href="/documents"><i class="fa-solid fa-file-pdf"></i> <span>Documents</span></a></li>
+            </div>
+            
+            <div id="investor-menu" style="display: none;">
+                <li><a href="/discover-startups"><i class="fa-solid fa-rocket"></i> <span>Find Startups</span></a></li>
+                <li><a href="/portfolio"><i class="fa-solid fa-chart-line"></i> <span>My Portfolio</span></a></li>
+                <li><a href="/documents"><i class="fa-solid fa-file-pdf"></i> <span>Documents</span></a></li>
+            </div>
+            
+            <li><a href="/messages"><i class="fa-regular fa-comment"></i> <span>Messages</span></a></li>
+            <li><a href="/notifications"><i class="fa-regular fa-bell"></i> <span>Notifications</span></a></li>
+            <li><a href="/deals" class="active"><i class="fa-solid fa-file-contract"></i> <span>Deals</span></a></li>
+            
+            <div class="sidebar-section">SETTINGS</div>
+            <li><a href="/settings"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li> 
+            <li><a href="/help-support"><i class="fa-solid fa-users-gear"></i> <span>Help & Support</span></a></li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <p>Need assistance?</p>
+            <h4>Contact Support</h4>
+            <p>support@businessnexus.com</p>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="deals-container">
+            <!-- Page Header -->
+            <div class="deals-header">
+                <div>
+                    <h1>Investment Deals</h1>
+                    <p>Track and manage your investment pipeline</p>
+                </div>
+                <button class="btn-primary" onclick="openAddDealModal()">
+                    <i class="fas fa-plus"></i> Add Deal
+                </button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="deals-stats">
+                <div class="stat-card">
+                    <h3>Total Investment</h3>
+                    <div class="stat-value" id="totalInvestment">$0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Deals</h3>
+                    <div class="stat-value" id="activeDeals">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Portfolio Companies</h3>
+                    <div class="stat-value" id="portfolioCompanies">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Closed This Month</h3>
+                    <div class="stat-value" id="closedThisMonth">0</div>
+                </div>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="deals-toolbar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="dealSearch" placeholder="Search deals by startup name or industry..." onkeyup="searchDeals()">
+                </div>
+                <div class="toolbar-actions">
+                    <select id="stageFilter" onchange="filterByStage()">
+                        <option value="all">All Stages</option>
+                        <option value="discovery">Discovery</option>
+                        <option value="initial_interest">Initial Interest</option>
+                        <option value="due_diligence">Due Diligence</option>
+                        <option value="negotiation">Negotiation</option>
+                        <option value="closed">Closed</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Deals Table -->
+            <div class="deals-table-container">
+                <table class="deals-table" id="dealsTable">
+                    <thead>
+                        <tr>
+                            <th>Startup</th>
+                            <th>Amount</th>
+                            <th>Equity</th>
+                            <th>Status</th>
+                            <th>Stage</th>
+                            <th>Last Activity</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dealsTableBody">
+                        <!-- Deals will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Deal Modal -->
+    <div id="dealModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="dealModalTitle">Add Deal</h2>
+                <button class="close-btn" onclick="closeDealModal()">&times;</button>
+            </div>
+            <form id="dealForm" onsubmit="saveDeal(event)">
+                <input type="hidden" id="dealId" value="">
+                
+                <div class="form-group">
+                    <label>Startup Name *</label>
+                    <input type="text" id="dStartupName" placeholder="Enter startup name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Industry</label>
+                    <select id="dIndustry">
+                        <option value="FinTech">FinTech</option>
+                        <option value="SaaS">SaaS</option>
+                        <option value="AI/ML">AI/ML</option>
+                        <option value="HealthTech">HealthTech</option>
+                        <option value="CleanTech">CleanTech</option>
+                        <option value="AgTech">AgTech</option>
+                        <option value="EdTech">EdTech</option>
+                        <option value="E-commerce">E-commerce</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Investment Amount ($) *</label>
+                        <input type="number" id="dAmount" placeholder="500000" required>
+                    </div>
+                    <div class="form-group half">
+                        <label>Equity (%) *</label>
+                        <input type="number" id="dEquity" placeholder="10" step="0.5" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Deal Stage *</label>
+                    <select id="dStage" required>
+                        <option value="discovery">Discovery</option>
+                        <option value="initial_interest">Initial Interest</option>
+                        <option value="due_diligence">Due Diligence</option>
+                        <option value="negotiation">Negotiation</option>
+                        <option value="closed">Closed</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Valuation ($)</label>
+                    <input type="number" id="dValuation" placeholder="5000000">
+                </div>
+
+                <div class="form-group">
+                    <label>Deal Notes</label>
+                    <textarea id="dNotes" rows="3" placeholder="Add notes about this deal..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Terms (JSON)</label>
+                    <textarea id="dTerms" rows="2" placeholder='{"key": "value"}'></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeDealModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Deal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Deal Modal -->
+    <div id="viewDealModal" class="modal">
+        <div class="modal-content" style="max-width: 550px;">
+            <div class="modal-header">
+                <h2 id="viewDealTitle">Deal Details</h2>
+                <button class="close-btn" onclick="closeViewDealModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="viewDealBody">
+                <!-- Deal details loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>Delete Deal</h2>
+                <button class="close-btn" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this deal for <strong id="deleteDealName"></strong>?</p>
+                <p style="color: #dc3545; font-size: 14px;">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn-danger" id="confirmDeleteBtn" onclick="confirmDeleteDeal()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/deals.js') }}"></script>
+</body>
+</html>

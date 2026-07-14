@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nexus - My Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/portfolio.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="logo">
+                <h3>Business Nexus</h3>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="nav-btn" onclick="window.location.href='/dashboard'">
+                <i class="fa-regular fa-house"></i> <span>Dashboard</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/messages'">
+                <i class="fa-regular fa-comment"></i> <span>Messages</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/notifications'">
+                <i class="fa-regular fa-bell"></i> <span>Notifications</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/profile'">
+                <i class="fa-regular fa-user"></i> <span>Profile</span>
+            </button>
+            <button class="nav-btn" onclick="logout()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span>
+            </button>
+            <div class="user-badge" id="userName">U</div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <ul>
+            <li><a href="/dashboard"><i class="fa-regular fa-house"></i> <span>Dashboard</span></a></li>
+            
+            <div id="entrepreneur-menu">
+                <li><a href="/portfolio" class="active"><i class="fa-regular fa-user"></i> <span>My Portfolio</span></a></li>
+                <li><a href="/find-investors"><i class="fa-solid fa-users"></i> <span>Find Investors</span></a></li>
+                <li><a href="/documents"><i class="fa-solid fa-file-pdf"></i> <span>Documents</span></a></li>
+            </div>
+            
+            <div id="investor-menu" style="display: none;">
+                <li><a href="/discover_startups"><i class="fa-solid fa-rocket"></i> <span>Discover Startups</span></a></li>
+                <li><a href="/portfolio" class="active"><i class="fa-solid fa-chart-line"></i> <span>My Portfolio</span></a></li>
+            </div>
+            
+            <li><a href="/messages"><i class="fa-regular fa-comment"></i> <span>Messages</span></a></li>
+            <li><a href="/notifications"><i class="fa-regular fa-bell"></i> <span>Notifications</span></a></li>
+            <li><a href="/deals"><i class="fa-solid fa-file-contract"></i> <span>Deals</span></a></li>
+            
+            <div class="sidebar-section">SETTINGS</div>
+            <li><a href="/settings"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li> 
+            <li><a href="/help-support"><i class="fa-solid fa-users-gear"></i> <span>Help & Support</span></a></li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <p>Need assistance?</p>
+            <h4>Contact Support</h4>
+            <p>support@businessnexus.com</p>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Toggle View -->
+        <div class="view-toggle">
+            <button class="toggle-btn active" onclick="switchView('profile')">
+                <i class="fas fa-user"></i> My Profile
+            </button>
+            <button class="toggle-btn" onclick="switchView('startups')">
+                <i class="fas fa-rocket"></i> My Startups
+            </button>
+        </div>
+
+        <!-- ===== PROFILE VIEW ===== -->
+        <div id="profileView" class="view-content">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <span id="profileInitials">U</span>
+                </div>
+                <div class="profile-info">
+                    <h1 id="profileName">Your Name</h1>
+                    <div class="profile-meta">
+                        <span><i class="fas fa-briefcase"></i> <span id="profileType">Entrepreneur</span></span>
+                        <span><i class="fas fa-map-marker-alt"></i> <span id="profileLocation">Your Location</span></span>
+                        <span><i class="fas fa-building"></i> <span id="profileCompany">Company Name</span></span>
+                    </div>
+                    <button class="btn-edit" onclick="openProfileModal()">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                </div>
+            </div>
+
+            <div class="profile-grid">
+                <!-- About -->
+                <div class="card">
+                    <h3>About</h3>
+                    <p id="profileBio">Tell others about yourself...</p>
+                </div>
+
+                <!-- Skills/Interests -->
+                <div class="card">
+                    <h3>Skills & Expertise</h3>
+                    <div class="tags" id="profileSkills">
+                        <span class="tag">Add your skills</span>
+                    </div>
+                </div>
+
+                <!-- Investment Preferences (for Investors) -->
+                <div class="card" id="investorPreferences" style="display: none;">
+                    <h3>Investment Preferences</h3>
+                    <div class="detail-row">
+                        <span class="label">Investment Range</span>
+                        <span class="value" id="investmentRange">Not set</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Industries</span>
+                        <div class="tags" id="investorIndustries">
+                            <span class="tag">Not set</span>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Stages</span>
+                        <div class="tags" id="investorStages">
+                            <span class="tag">Not set</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Investment Stats (for Investors) -->
+                <div class="card" id="investorStats" style="display: none;">
+                    <h3>Investment Stats</h3>
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <div class="stat-number" id="totalInvestments">0</div>
+                            <div class="stat-label">Total Investments</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number" id="successfulExits">0</div>
+                            <div class="stat-label">Successful Exits</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number" id="activeInvestments">0</div>
+                            <div class="stat-label">Active</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Companies (for Investors) -->
+                <div class="card" id="portfolioCompaniesCard" style="display: none;">
+                    <h3>Portfolio Companies</h3>
+                    <div id="portfolioCompanies">
+                        <p class="empty-message">No portfolio companies yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== STARTUPS VIEW ===== -->
+        <div id="startupsView" class="view-content" style="display: none;">
+            <div class="page-header">
+                <div>
+                    <h1>My Startups</h1>
+                    <p>Manage your startup profiles</p>
+                </div>
+                <button class="btn-primary" onclick="openStartupModal()">
+                    <i class="fas fa-plus"></i> Add Startup
+                </button>
+            </div>
+
+            <div class="portfolio-grid" id="startupsGrid">
+                <div class="empty-state">
+                    <i class="fas fa-rocket"></i>
+                    <h3>No Startups Yet</h3>
+                    <p>Click "Add Startup" to create your first startup profile</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== EDIT PROFILE MODAL ===== -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <button class="close-btn" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <form id="profileForm" onsubmit="saveProfile(event)">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="pName" placeholder="Your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="pLocation" placeholder="City, Country">
+                </div>
+
+                <div class="form-group">
+                    <label>Company/Organization</label>
+                    <input type="text" id="pCompany" placeholder="Your company name">
+                </div>
+
+                <div class="form-group">
+                    <label>About / Bio</label>
+                    <textarea id="pBio" rows="3" placeholder="Tell others about yourself..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Industry</label>
+                    <select id="pIndustry">
+                        <option value="">Select Industry</option>
+                        <option value="FinTech">FinTech</option>
+                        <option value="SaaS">SaaS</option>
+                        <option value="AI/ML">AI/ML</option>
+                        <option value="HealthTech">HealthTech</option>
+                        <option value="CleanTech">CleanTech</option>
+                        <option value="AgTech">AgTech</option>
+                        <option value="EdTech">EdTech</option>
+                        <option value="E-commerce">E-commerce</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="investorFields">
+                    <label>Skills/Interests (comma separated)</label>
+                    <input type="text" id="pSkills" placeholder="e.g. FinTech, SaaS, AI/ML">
+                </div>
+
+                <div class="form-group" id="investorRangeFields">
+                    <label>Investment Range</label>
+                    <div class="range-input">
+                        <input type="number" id="pMinInvestment" placeholder="Min ($)">
+                        <input type="number" id="pMaxInvestment" placeholder="Max ($)">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeProfileModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== STARTUP MODAL ===== -->
+    <div id="startupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="startupModalTitle">Add Startup</h2>
+                <button class="close-btn" onclick="closeStartupModal()">&times;</button>
+            </div>
+            <form id="startupForm" onsubmit="saveStartup(event)">
+                <input type="hidden" id="startupId" value="">
+                
+                <div class="form-group">
+                    <label>Startup Name *</label>
+                    <input type="text" id="sName" placeholder="Enter startup name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Industry *</label>
+                    <select id="sIndustry" required>
+                        <option value="">Select Industry</option>
+                        <option value="FinTech">FinTech</option>
+                        <option value="SaaS">SaaS</option>
+                        <option value="AI/ML">AI/ML</option>
+                        <option value="HealthTech">HealthTech</option>
+                        <option value="CleanTech">CleanTech</option>
+                        <option value="AgTech">AgTech</option>
+                        <option value="EdTech">EdTech</option>
+                        <option value="E-commerce">E-commerce</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Funding Stage</label>
+                    <select id="sStage">
+                        <option value="pre-seed">Pre-Seed</option>
+                        <option value="seed">Seed</option>
+                        <option value="series-a">Series A</option>
+                        <option value="series-b">Series B</option>
+                        <option value="series-c">Series C</option>
+                        <option value="growth">Growth</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Funding Goal ($)</label>
+                        <input type="number" id="sFundingGoal" placeholder="500000">
+                    </div>
+                    <div class="form-group half">
+                        <label>Equity Offered (%)</label>
+                        <input type="number" id="sEquity" placeholder="10" step="0.5">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="sDescription" rows="3" placeholder="Describe your startup..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Problem Statement</label>
+                    <textarea id="sProblem" rows="2" placeholder="What problem are you solving?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Solution</label>
+                    <textarea id="sSolution" rows="2" placeholder="How are you solving it?"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Location</label>
+                        <input type="text" id="sLocation" placeholder="City, Country">
+                    </div>
+                    <div class="form-group half">
+                        <label>Team Size</label>
+                        <input type="number" id="sTeamSize" placeholder="5">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Founded Date</label>
+                    <input type="date" id="sFoundedDate">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeStartupModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Startup</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== DELETE CONFIRMATION ===== -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>Delete Startup</h2>
+                <button class="close-btn" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete <strong id="deleteName"></strong>?</p>
+                <p style="color: #dc3545; font-size: 14px;">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn-danger" id="confirmDeleteBtn" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/portfolio.js') }}"></script>
+</body>
+</html>

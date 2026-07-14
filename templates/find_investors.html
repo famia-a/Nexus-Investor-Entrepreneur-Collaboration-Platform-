@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nexus - Find Investors</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/find_investors.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="logo">
+                <h3>Business Nexus</h3>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="nav-btn" onclick="window.location.href='/dashboard'">
+                <i class="fa-regular fa-house"></i> <span>Dashboard</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/messages'">
+                <i class="fa-regular fa-comment"></i> <span>Messages</span>
+                <span class="badge" id="messageBadge">0</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/notifications'">
+                <i class="fa-regular fa-bell"></i> <span>Notifications</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/profile'">
+                <i class="fa-regular fa-user"></i> <span>Profile</span>
+            </button>
+            <button class="nav-btn" onclick="logout()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span>
+            </button>
+            <div class="user-badge" id="userName">U</div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <ul>
+            <li><a href="/dashboard"><i class="fa-regular fa-house"></i></i> <span>Dashboard</span></a></li>
+            
+            <div id="entrepreneur-menu">
+                <li><a href="/portfolio"><i class="fa-regular fa-user"></i> <span>My Portfolio</span></a></li>
+                <li><a href="/find-investors" class="active"><i class="fa-solid fa-users"></i> <span>Find Investors</span></a></li>
+            </div>
+            
+            <div id="investor-menu" style="display: none;">
+                <li><a href="/discover-startups"><i class="fa-solid fa-rocket"></i> <span>Find Startups</span></a></li>
+                <li><a href="/portfolio"><i class="fa-solid fa-chart-line"></i> <span>My Portfolio</span></a></li>
+            </div>
+            
+            <li><a href="/messages"><i class="fa-regular fa-comment"></i> <span>Messages</span></a></li>
+            <li><a href="/notifications"><i class="fa-regular fa-bell"></i> <span>Notifications</span></a></li>
+            <li><a href="/deals"><i class="fa-solid fa-file-contract"></i> <span>Deals</span></a></li>
+            <li><a href="/documents"><i class="fa-solid fa-file-pdf"></i> <span>Documents</span></a></li>
+            
+            <div class="sidebar-section">SETTINGS</div>
+            <li><a href="/settings"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li> 
+            <li><a href="/help-support"><i class="fa-solid fa-users-gear"></i> <span>Help & Support</span></a></li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <p>Need assistance?</p>
+            <h4>Contact Support</h4>
+            <p>support@businessnexus.com</p>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Find Investors</h1>
+                <p>Connect with investors who match your startup's needs</p>
+            </div>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="search-section">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search investors by name, interests, or keywords..." 
+                       onkeyup="searchInvestors()">
+                <button class="filter-toggle" onclick="toggleFilters()">
+                    <i class="fas fa-sliders-h"></i> Filters
+                </button>
+            </div>
+
+            <!-- Filter Panel -->
+            <div class="filter-panel" id="filterPanel">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Investment Stage</label>
+                        <div class="filter-options" id="stageFilters">
+                            <span class="filter-chip active" data-filter="all" onclick="filterByStage('all')">All</span>
+                            <span class="filter-chip" data-filter="Seed" onclick="filterByStage('Seed')">Seed</span>
+                            <span class="filter-chip" data-filter="Series A" onclick="filterByStage('Series A')">Series A</span>
+                            <span class="filter-chip" data-filter="Series B" onclick="filterByStage('Series B')">Series B</span>
+                            <span class="filter-chip" data-filter="Series C" onclick="filterByStage('Series C')">Series C</span>
+                            <span class="filter-chip" data-filter="Growth" onclick="filterByStage('Growth')">Growth</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Investment Interests</label>
+                        <div class="filter-options" id="interestFilters">
+                            <span class="filter-chip active" data-filter="all" onclick="filterByInterest('all')">All</span>
+                            <span class="filter-chip" data-filter="FinTech" onclick="filterByInterest('FinTech')">FinTech</span>
+                            <span class="filter-chip" data-filter="SaaS" onclick="filterByInterest('SaaS')">SaaS</span>
+                            <span class="filter-chip" data-filter="AI/ML" onclick="filterByInterest('AI/ML')">AI/ML</span>
+                            <span class="filter-chip" data-filter="CleanTech" onclick="filterByInterest('CleanTech')">CleanTech</span>
+                            <span class="filter-chip" data-filter="AgTech" onclick="filterByInterest('AgTech')">AgTech</span>
+                            <span class="filter-chip" data-filter="HealthTech" onclick="filterByInterest('HealthTech')">HealthTech</span>
+                            <span class="filter-chip" data-filter="BioTech" onclick="filterByInterest('BioTech')">BioTech</span>
+                            <span class="filter-chip" data-filter="Sustainability" onclick="filterByInterest('Sustainability')">Sustainability</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Location</label>
+                        <div class="filter-options" id="locationFilters">
+                            <span class="filter-chip active" data-filter="all" onclick="filterByLocation('all')">All</span>
+                            <span class="filter-chip" data-filter="San Francisco" onclick="filterByLocation('San Francisco')">San Francisco</span>
+                            <span class="filter-chip" data-filter="New York" onclick="filterByLocation('New York')">New York</span>
+                            <span class="filter-chip" data-filter="Boston" onclick="filterByLocation('Boston')">Boston</span>
+                            <span class="filter-chip" data-filter="Chicago" onclick="filterByLocation('Chicago')">Chicago</span>
+                            <span class="filter-chip" data-filter="Austin" onclick="filterByLocation('Austin')">Austin</span>
+                            <span class="filter-chip" data-filter="Remote" onclick="filterByLocation('Remote')">Remote</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-actions">
+                    <button class="btn-clear" onclick="clearFilters()">Clear All Filters</button>
+                    <span id="resultsCount">0 results</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Grid -->
+        <div class="investors-grid" id="investorsGrid">
+            <!-- Investor cards will be loaded here -->
+        </div>
+    </div>
+
+    <!-- View Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="profileModalTitle">Investor Profile</h2>
+                <button class="close-btn" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="profileModalBody">
+                <!-- Profile content loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/find_investors.js') }}"></script>
+</body>
+</html>

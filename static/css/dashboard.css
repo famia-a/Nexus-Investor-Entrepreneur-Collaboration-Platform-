@@ -1,0 +1,224 @@
+/* ============================================
+   DASHBOARD SPECIFIC STYLES
+   ============================================ */
+
+/* Investor specific styles */
+.investor .welcome-section p {
+    color: #666;
+}
+
+/* Search Section (Investor) */
+.search-section {
+    margin-bottom: 25px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 12px;
+    padding: 5px 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 15px;
+}
+
+.search-bar i {
+    color: #999;
+    margin-right: 12px;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 12px 0;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+}
+
+.search-bar .filter-btn {
+    padding: 8px 16px;
+    background: #f0f2f5;
+    border: none;
+    border-radius: 8px;
+    color: #555;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.search-bar .filter-btn:hover {
+    background: #e1e5ea;
+}
+
+.filter-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-tag {
+    padding: 6px 16px;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid #e1e5ea;
+    font-size: 13px;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter-tag:hover {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.filter-tag.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+/* Startup Cards (Investor) */
+.startup-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.startup-card {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+}
+
+.startup-card .startup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.startup-card h4 {
+    color: #333;
+    font-size: 16px;
+    margin-bottom: 3px;
+}
+
+.startup-card .startup-meta {
+    color: #666;
+    font-size: 13px;
+}
+
+.startup-card .pitch-summary {
+    font-size: 14px;
+    color: #555;
+    margin: 8px 0;
+}
+
+.startup-card .startup-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.startup-card .funding-info {
+    color: #667eea;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.startup-card .team-size {
+    color: #666;
+    font-size: 13px;
+}
+
+.startup-card .action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.startup-card .action-buttons button {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.startup-card .action-buttons .btn-message {
+    background: #667eea;
+    color: white;
+}
+
+.startup-card .action-buttons .btn-message:hover {
+    background: #5a6fd6;
+}
+
+.startup-card .action-buttons .btn-profile {
+    background: #f0f2f5;
+    color: #555;
+}
+
+.startup-card .action-buttons .btn-profile:hover {
+    background: #e1e5ea;
+}
+
+/* Investor Cards (Entrepreneur) */
+.investor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.investor-card {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+}
+
+.investor-card h4 {
+    color: #333;
+    font-size: 16px;
+    margin-bottom: 3px;
+}
+
+.investor-card .investor-title {
+    color: #666;
+    font-size: 13px;
+}
+
+.investment-interests {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 8px 0;
+}
+
+.interest-tag {
+    padding: 4px 12px;
+    background: white;
+    border: 1px solid #e1e5ea;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #555;
+}
+
+.investor-bio {
+    font-size: 13px;
+    color: #666;
+    margin: 5px 0;
+}
+
+.investment-range {
+    font-weight: 600;
+    color: #667eea;
+    font-size: 13px;
+    margin-top: 5px;
+}

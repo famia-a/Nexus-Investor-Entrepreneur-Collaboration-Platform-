@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nexus - Document Chamber</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/documents.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="logo">
+                <h3>Business Nexus</h3>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="nav-btn" onclick="window.location.href='/dashboard'">
+                <i class="fa-regular fa-house"></i> <span>Dashboard</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/messages'">
+                <i class="fa-regular fa-comment"></i> <span>Messages</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/notifications'">
+                <i class="fa-regular fa-bell"></i> <span>Notifications</span>
+            </button>
+            <button class="nav-btn" onclick="window.location.href='/profile'">
+                <i class="fa-regular fa-user"></i> <span>Profile</span>
+            </button>
+            <button class="nav-btn" onclick="logout()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span>
+            </button>
+            <div class="user-badge" id="userName">U</div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <ul>
+            <li><a href="/dashboard"><i class="fa-regular fa-house"></i> <span>Dashboard</span></a></li>
+            
+            <div id="entrepreneur-menu">
+                <li><a href="/portfolio"><i class="fa-regular fa-user"></i> <span>My Portfolio</span></a></li>
+                <li><a href="/find-investors"><i class="fa-solid fa-users"></i> <span>Find Investors</span></a></li>
+                <li><a href="/documents" class="active"><i class="fa-solid fa-file-pdf"></i> <span>Documents</span></a></li>
+            </div>
+            
+            <div id="investor-menu" style="display: none;">
+                <li><a href="/discover-startups"><i class="fa-solid fa-rocket"></i> <span>Find Startups</span></a></li>
+                <li><a href="/portfolio"><i class="fa-solid fa-chart-line"></i> <span>My Portfolio</span></a></li>
+                <li><a href="/documents" class="active"><i class="fa-solid fa-file-pdf"></i> <span>Documents</span></a></li>
+            </div>
+            
+            <li><a href="/messages"><i class="fa-regular fa-comment"></i> <span>Messages</span></a></li>
+            <li><a href="/notifications"><i class="fa-regular fa-bell"></i> <span>Notifications</span></a></li>
+            <li><a href="/deals"><i class="fa-solid fa-file-contract"></i> <span>Deals</span></a></li>
+            
+            <div class="sidebar-section">SETTINGS</div>
+            <li><a href="/settings"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li> 
+            <li><a href="/help-support"><i class="fa-solid fa-users-gear"></i> <span>Help & Support</span></a></li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <p>Need assistance?</p>
+            <h4>Contact Support</h4>
+            <p>support@businessnexus.com</p>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="documents-container">
+            <!-- Page Header -->
+            <div class="documents-header">
+                <div>
+                    <h1>Documents</h1>
+                    <p>Manage your startup's important files</p>
+                </div>
+                <button class="btn-upload" onclick="openUploadModal()">
+                    <i class="fas fa-upload"></i> Upload Document
+                </button>
+            </div>
+
+            <!-- Storage Stats -->
+            <div class="storage-stats">
+                <div class="stat-card">
+                    <h3>Storage Used</h3>
+                    <div class="stat-value" id="storageUsed">0 MB</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="storageProgress" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Documents</h3>
+                    <div class="stat-value" id="totalDocuments">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Shared Documents</h3>
+                    <div class="stat-value" id="sharedDocuments">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Processing</h3>
+                    <div class="stat-value" id="processingDocuments">0</div>
+                </div>
+            </div>
+
+            <!-- Quick Access -->
+            <div class="quick-access">
+                <button class="quick-btn active" onclick="filterDocuments('all')">
+                    <i class="fas fa-folder"></i> All Documents
+                </button>
+                <button class="quick-btn" onclick="filterDocuments('recent')">
+                    <i class="fas fa-clock"></i> Recent Files
+                </button>
+                <button class="quick-btn" onclick="filterDocuments('shared')">
+                    <i class="fas fa-share-alt"></i> Shared with Me
+                </button>
+                <button class="quick-btn" onclick="filterDocuments('trash')">
+                    <i class="fas fa-trash"></i> Trash
+                </button>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="documents-toolbar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="docSearch" placeholder="Search documents..." onkeyup="searchDocuments()">
+                </div>
+                <div class="toolbar-actions">
+                    <select id="sortBy" onchange="sortDocuments()">
+                        <option value="newest">Sort by: Newest</option>
+                        <option value="oldest">Sort by: Oldest</option>
+                        <option value="name">Sort by: Name</option>
+                        <option value="size">Sort by: Size</option>
+                    </select>
+                    <select id="filterType" onchange="filterByType()">
+                        <option value="all">All Types</option>
+                        <option value="pitch_deck">Pitch Decks</option>
+                        <option value="business_plan">Business Plans</option>
+                        <option value="financial_model">Financial Models</option>
+                        <option value="legal_doc">Legal Docs</option>
+                        <option value="term_sheet">Term Sheets</option>
+                        <option value="nda">NDAs</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Documents Grid -->
+            <div class="documents-grid" id="documentsGrid">
+                <!-- Documents will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content" style="max-width: 550px;">
+            <div class="modal-header">
+                <h2>Upload Document</h2>
+                <button class="close-btn" onclick="closeUploadModal()">&times;</button>
+            </div>
+            <form id="uploadForm" onsubmit="uploadDocument(event)">
+                <div class="form-group">
+                    <label>Document Name *</label>
+                    <input type="text" id="docName" placeholder="Enter document name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Document Type *</label>
+                    <select id="docType" required>
+                        <option value="">Select Type</option>
+                        <option value="pitch_deck">Pitch Deck</option>
+                        <option value="business_plan">Business Plan</option>
+                        <option value="financial_model">Financial Model</option>
+                        <option value="legal_doc">Legal Document</option>
+                        <option value="term_sheet">Term Sheet</option>
+                        <option value="nda">NDA</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>File *</label>
+                    <div class="file-upload-area" id="fileDropArea" onclick="document.getElementById('fileInput').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click or drag to upload file</p>
+                        <span>Supported: PDF, DOCX, XLSX, PPTX, TXT</span>
+                        <input type="file" id="fileInput" style="display: none;" onchange="handleFileSelect(this)">
+                    </div>
+                    <div id="fileInfo" style="display: none; padding: 10px; background: #f0f2f5; border-radius: 8px; margin-top: 8px;">
+                        <i class="fas fa-file"></i> <span id="fileName"></span> - <span id="fileSize"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="docDescription" rows="2" placeholder="Brief description of the document"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="docConfidential" checked>
+                        Mark as Confidential
+                    </label>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeUploadModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Upload Document</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2>Share Document</h2>
+                <button class="close-btn" onclick="closeShareModal()">&times;</button>
+            </div>
+            <form id="shareForm" onsubmit="shareDocument(event)">
+                <input type="hidden" id="shareDocId">
+                <div class="form-group">
+                    <label>Share with User</label>
+                    <input type="text" id="shareUserEmail" placeholder="Enter user email" required>
+                </div>
+                <div class="form-group">
+                    <label>Access Type</label>
+                    <select id="shareAccessType">
+                        <option value="view">View Only</option>
+                        <option value="download">Download</option>
+                        <option value="edit">Edit</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message (Optional)</label>
+                    <textarea id="shareMessage" rows="2" placeholder="Add a message..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeShareModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Share Document</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>Delete Document</h2>
+                <button class="close-btn" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete <strong id="deleteDocName"></strong>?</p>
+                <p style="color: #dc3545; font-size: 14px;">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn-danger" id="confirmDeleteBtn" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/documents.js') }}"></script>
+</body>
+</html>
