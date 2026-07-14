@@ -103,7 +103,4 @@ To bridge the gap between innovative startups and forward-thinking investors, cr
 - pip (Python package manager)
 - Virtual environment (recommended)
 
-### Step 1: Clone the Repository
-```bash
-git clone https://github.com/yourusername/nexus-platform.git
-cd nexus-platform
+
